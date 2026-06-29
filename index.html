@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#e8b4c8">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Sara Ramos Estética">
+    <meta name="description" content="Sara Ramos Estética - Estética corporal especializada em São João da Baliza - RR">
+    <title>Sara Ramos Estética</title>
+
+    <style>
+        :root {
+            --rosa-suave: #fdf2f5;
+            --rosa-claro: #f8e5ec;
+            --rose: #e8b4c8;
+            --rose-escuro: #d4859f;
+            --branco: #ffffff;
+            --branco-rosado: #fffafc;
+            --dourado: #c9a96e;
+            --dourado-claro: #d4b87a;
+            --dourado-suave: #f0e6d3;
+            --texto-escuro: #3d2c33;
+            --texto-medio: #5c4450;
+            --texto-claro: #7a6370;
+            --sombra-suave: 0 4px 20px rgba(180, 140, 155, 0.18);
+            --sombra-card: 0 8px 32px rgba(180, 140, 155, 0.14);
+            --sombra-botao: 0 6px 18px rgba(200, 140, 160, 0.25);
+            --glass-bg: rgba(255, 255, 255, 0.55);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-blur: blur(16px);
+            --raio-card: 20px;
+            --raio-botao: 28px;
+            --transicao: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --fonte-titulo: 'Georgia', 'Times New Roman', serif;
+            --fonte-corpo: 'Segoe UI', 'Helvetica Neue', 'Arial', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--fonte-corpo);
+            background: linear-gradient(160deg, #fdf2f5 0%, #fef9fb 30%, #fff5f8 60%, #fdf3f6 100%);
+            background-attachment: fixed;
+            color: var(--texto-escuro);
+            min-height: 100vh;
+            min-height: 100dvh;
+            line-height: 1.6;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            padding-bottom: 85px;
+            transition: var(--transicao);
+        }
+
+        /* ===== SPLASH SCREEN ===== */
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: linear-gradient(150deg, #f8e5ec 0%, #fdf2f5 35%, #fff5f8 65%, #fce4ec 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            opacity: 1;
+            visibility: visible;
+        }
+        #splash-screen.oculto {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #splash-screen .splash-logo {
+            width: 90px;
+            height: 90px;
+            margin-bottom: 20px;
+            animation: splashPulse 2s ease-in-out infinite;
+        }
+        #splash-screen .splash-logo svg {
+            width: 100%;
+            height: 100%;
+        }
+        #splash-screen .splash-nome {
+            font-family: var(--fonte-titulo);
+            font-size: 1.8rem;
+            color: var(--texto-escuro);
+            letter-spacing: 2px;
+            text-align: center;
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+            animation-delay: 0.3s;
+        }
+        #splash-screen .splash-subtitulo {
+            font-size: 0.85rem;
+            color: var(--texto-claro);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 6px;
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+            animation-delay: 0.55s;
+        }
+        #splash-screen .splash-loader {
+            margin-top: 32px;
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--rose);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spinLoader 1s linear infinite;
+            opacity: 0;
+            animation-delay: 0.7s;
+            animation-fill-mode: forwards;
+        }
+        @keyframes splashPulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.08);
+            }
+        }
+        @keyframes spinLoader {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== HEADER ===== */
+        header.app-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 56px;
+            box-shadow: 0 2px 12px rgba(180, 140, 155, 0.08);
+        }
+        header.app-header .btn-icon {
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transicao);
+            color: var(--texto-medio);
+            flex-shrink: 0;
+        }
+        header.app-header .btn-icon:hover,
+        header.app-header .btn-icon:focus-visible {
+            background: rgba(200, 150, 170, 0.12);
+            outline: 2px solid var(--rose);
+            outline-offset: 2px;
+        }
+        header.app-header .header-brand {
+            text-align: center;
+            flex: 1;
+            min-width: 0;
+        }
+        header.app-header .header-brand .nome-app {
+            font-family: var(--fonte-titulo);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--texto-escuro);
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+        header.app-header .header-brand .subtitulo-app {
+            font-size: 0.65rem;
+            color: var(--texto-claro);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .badge-notificacao {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 10px;
+            height: 10px;
+            background: var(--rose-escuro);
+            border-radius: 50%;
+            border: 2px solid #fff;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(40, 20, 30, 0.35);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transicao);
+        }
+        .sidebar-overlay.ativo {
+            opacity: 1;
+            visibility: visible;
+        }
+        aside.sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 2001;
+            width: 280px;
+            max-width: 82vw;
+            height: 100vh;
+            height: 100dvh;
+            background: var(--branco-rosado);
+            box-shadow: 4px 0 30px rgba(140, 100, 120, 0.2);
+            transform: translateX(-105%);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            border-radius: 0 20px 20px 0;
+        }
+        aside.sidebar.ativo {
+            transform: translateX(0);
+        }
+        aside.sidebar .sidebar-header {
+            padding: 24px 20px 16px;
+            border-bottom: 1px solid #f0e0e8;
+            text-align: center;
+        }
+        aside.sidebar .sidebar-header .sidebar-logo {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 8px;
+        }
+        aside.sidebar .sidebar-header h3 {
+            font-family: var(--fonte-titulo);
+            font-size: 1.1rem;
+            color: var(--texto-escuro);
+            letter-spacing: 1px;
+        }
+        aside.sidebar .sidebar-nav {
+            flex: 1;
+            padding: 10px 0;
+        }
+        aside.sidebar .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 22px;
+            text-decoration: none;
+            color: var(--texto-medio);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transicao);
+            border-left: 3px solid transparent;
+            cursor: pointer;
+            letter-spacing: 0.3px;
+        }
+        aside.sidebar .sidebar-nav a:hover,
+        aside.sidebar .sidebar-nav a:focus-visible {
+            background: #fdf2f5;
+            color: var(--rose-escuro);
+            border-left-color: var(--rose);
+            outline: none;
+        }
+        aside.sidebar .sidebar-nav a svg {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+        aside.sidebar .sidebar-footer {
+            padding: 16px 20px;
+            border-top: 1px solid #f0e0e8;
+            font-size: 0.7rem;
+            color: var(--texto-claro);
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        main.app-main {
+            margin-top: 56px;
+            padding: 16px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.5s ease;
+        }
+        .tela {
+            display: none;
+            animation: fadeInUp 0.4s ease;
+        }
+        .tela.ativa {
+            display: block;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero-section {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--raio-card);
+            padding: 32px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: var(--sombra-card);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(212, 133, 159, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero-section .hero-icone {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 14px;
+            color: var(--dourado);
+        }
+        .hero-section h1 {
+            font-family: var(--fonte-titulo);
+            font-size: 1.5rem;
+            color: var(--texto-escuro);
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+        .hero-section .hero-frase {
+            font-size: 1.15rem;
+            color: var(--rose-escuro);
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+        .btn-primario {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4859f 0%, #c9708e 100%);
+            color: #fff;
+            border: none;
+            padding: 14px 28px;
+            border-radius: var(--raio-botao);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 1px;
+            box-shadow: var(--sombra-botao);
+            transition: var(--transicao);
+            text-decoration: none;
+            margin: 6px;
+            min-width: 180px;
+        }
+        .btn-primario:hover,
+        .btn-primario:focus-visible {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(200, 130, 155, 0.35);
+            outline: 2px solid var(--rose-escuro);
+            outline-offset: 3px;
+        }
+        .btn-secundario {
+            display: inline-block;
+            background: transparent;
+            color: var(--rose-escuro);
+            border: 2px solid var(--rose);
+            padding: 12px 26px;
+            border-radius: var(--raio-botao);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: var(--transicao);
+            text-decoration: none;
+            margin: 6px;
+            min-width: 160px;
+        }
+        .btn-secundario:hover,
+        .btn-secundario:focus-visible {
+            background: rgba(212, 133, 159, 0.08);
+            outline: 2px solid var(--rose);
+            outline-offset: 3px;
+        }
+
+        /* ===== CARDS ===== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 14px;
+            margin: 16px 0;
+        }
+        .card-tratamento {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--raio-card);
+            padding: 20px 16px;
+            text-align: center;
+            box-shadow: var(--sombra-card);
+            transition: var(--transicao);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-tratamento:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 36px rgba(180, 140, 155, 0.22);
+        }
+        .card-tratamento .card-icone {
+            width: 44px;
+            height: 44px;
+            color: var(--rose-escuro);
+            flex-shrink: 0;
+        }
+        .card-tratamento h3 {
+            font-family: var(--fonte-titulo);
+            font-size: 0.95rem;
+            color: var(--texto-escuro);
+            letter-spacing: 0.5px;
+        }
+        .card-tratamento p {
+            font-size: 0.78rem;
+            color: var(--texto-claro);
+            line-height: 1.4;
+        }
+        .card-tratamento .btn-detalhe {
+            background: none;
+            border: 1px solid var(--rose);
+            color: var(--rose-escuro);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: var(--transicao);
+            font-weight: 500;
+        }
+        .card-tratamento .btn-detalhe:hover {
+            background: var(--rose);
+            color: #fff;
+        }
+
+        .card-promocao {
+            background: linear-gradient(135deg, #fffafc 0%, #fef5f8 100%);
+            border: 1px solid var(--dourado-suave);
+            border-radius: var(--raio-card);
+            padding: 20px;
+            margin: 12px 0;
+            box-shadow: var(--sombra-card);
+            position: relative;
+            overflow: hidden;
+        }
+        .card-promocao .selo {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--dourado);
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 5px 12px;
+            border-radius: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .card-promocao h3 {
+            font-family: var(--fonte-titulo);
+            font-size: 1.05rem;
+            color: var(--texto-escuro);
+            letter-spacing: 0.5px;
+        }
+        .card-promocao .preco {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--rose-escuro);
+            margin: 6px 0;
+        }
+        .card-promocao p {
+            font-size: 0.85rem;
+            color: var(--texto-medio);
+        }
+        .btn-promo {
+            background: var(--dourado);
+            color: #fff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: var(--raio-botao);
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: var(--transicao);
+            margin-top: 8px;
+        }
+        .btn-promo:hover {
+            background: #b8954f;
+        }
+
+        /* ===== BOTTOM NAV ===== */
+        nav.bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 22px 22px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 6px 8px 14px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 -4px 20px rgba(180, 140, 155, 0.12);
+        }
+        nav.bottom-nav .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: var(--texto-claro);
+            font-size: 0.68rem;
+            letter-spacing: 0.3px;
+            transition: var(--transicao);
+            padding: 6px 8px;
+            border-radius: 14px;
+            min-width: 50px;
+            position: relative;
+        }
+        nav.bottom-nav .nav-item.ativo {
+            color: var(--rose-escuro);
+            font-weight: 600;
+        }
+        nav.bottom-nav .nav-item.central {
+            position: relative;
+            top: -22px;
+            background: linear-gradient(135deg, #d4859f 0%, #c9708e 100%);
+            color: #fff;
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(200, 130, 155, 0.4);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            flex-direction: column;
+            gap: 0;
+            min-width: 56px;
+        }
+        nav.bottom-nav .nav-item.central svg {
+            width: 24px;
+            height: 24px;
+        }
+        nav.bottom-nav .nav-item svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* ===== FAB WHATSAPP ===== */
+        .fab-whatsapp {
+            position: fixed;
+            bottom: 110px;
+            right: 18px;
+            z-index: 1100;
+            width: 52px;
+            height: 52px;
+            background: #25D366;
+            border-radius: 50%;
+            box-shadow: 0 6px 22px rgba(37, 211, 102, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transicao);
+            border: none;
+        }
+        .fab-whatsapp:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 28px rgba(37, 211, 102, 0.45);
+        }
+        .fab-whatsapp svg {
+            width: 26px;
+            height: 26px;
+            fill: #fff;
+        }
+
+        /* ===== MODAIS ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: rgba(40, 20, 30, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transicao);
+        }
+        .modal-overlay.ativo {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background: var(--branco-rosado);
+            border-radius: var(--raio-card);
+            padding: 24px 20px;
+            width: 100%;
+            max-width: 440px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(100, 60, 80, 0.3);
+            position: relative;
+            animation: modalIn 0.35s ease;
+        }
+        @keyframes modalIn {
+            from {
+                transform: translateY(30px) scale(0.94);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+        .modal-content .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--texto-claro);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transicao);
+        }
+        .modal-content .modal-close:hover {
+            background: #f5e5ec;
+        }
+        .modal-content h3 {
+            font-family: var(--fonte-titulo);
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            text-align: center;
+            color: var(--texto-escuro);
+        }
+        .form-group {
+            margin-bottom: 14px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--texto-medio);
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #f0dde5;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-family: var(--fonte-corpo);
+            background: #fffafc;
+            transition: var(--transicao);
+            color: var(--texto-escuro);
+            resize: vertical;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--rose);
+            box-shadow: 0 0 0 4px rgba(212, 133, 159, 0.08);
+        }
+        .btn-confirmar {
+            width: 100%;
+            background: linear-gradient(135deg, #d4859f 0%, #c9708e 100%);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: var(--raio-botao);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: var(--transicao);
+            box-shadow: var(--sombra-botao);
+        }
+        .btn-confirmar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(200, 130, 155, 0.35);
+        }
+        .btn-whatsapp-modal {
+            width: 100%;
+            background: #25D366;
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: var(--raio-botao);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: var(--transicao);
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-whatsapp-modal svg {
+            width: 22px;
+            height: 22px;
+            fill: #fff;
+        }
+        .btn-whatsapp-modal:hover {
+            background: #1ebe57;
+        }
+
+        /* ===== NOTIFICAÇÃO SIMULADA ===== */
+        .notificacao-toast {
+            position: fixed;
+            top: 70px;
+            right: 16px;
+            z-index: 4000;
+            background: #fff;
+            border-radius: 16px;
+            padding: 14px 18px;
+            box-shadow: 0 8px 28px rgba(140, 100, 120, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateX(120%);
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: 320px;
+            border: 1px solid #f0dde5;
+        }
+        .notificacao-toast.visivel {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .notificacao-toast .ponto-dourado {
+            width: 10px;
+            height: 10px;
+            background: var(--dourado);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* ===== GALERIA ANTES E DEPOIS ===== */
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 12px;
+            margin: 16px 0;
+        }
+        .galeria-placeholder {
+            aspect-ratio: 3/4;
+            background: linear-gradient(145deg, #fdf2f5, #fce4ec);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--texto-claro);
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-align: center;
+            border: 2px dashed #e8c8d5;
+            transition: var(--transicao);
+            cursor: default;
+        }
+        .galeria-placeholder:hover {
+            border-color: var(--rose);
+            background: #fef5f8;
+        }
+        .aviso-galeria {
+            font-size: 0.72rem;
+            color: var(--texto-claro);
+            text-align: center;
+            font-style: italic;
+            margin-top: 8px;
+        }
+
+        /* ===== PAINEL ADMIN ===== */
+        .admin-card {
+            background: #fffafc;
+            border-radius: var(--raio-card);
+            padding: 16px;
+            margin: 10px 0;
+            border: 1px solid #f0dde5;
+            box-shadow: var(--sombra-suave);
+        }
+        .admin-card h4 {
+            font-family: var(--fonte-titulo);
+            color: var(--texto-escuro);
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+        .admin-card .stat {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--rose-escuro);
+        }
+        .btn-admin {
+            background: var(--dourado);
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin: 4px;
+            transition: var(--transicao);
+        }
+        .btn-admin.cancelar {
+            background: #c97a8a;
+        }
+        .btn-admin:hover {
+            opacity: 0.88;
+        }
+        .tabela-simples {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            margin-top: 8px;
+        }
+        .tabela-simples th,
+        .tabela-simples td {
+            padding: 10px 8px;
+            text-align: left;
+            border-bottom: 1px solid #f0dde5;
+        }
+        .tabela-simples th {
+            color: var(--texto-claro);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .status-solicitado {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .status-confirmado {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status-concluido {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+
+        /* ===== RODAPÉ ===== */
+        footer.app-footer {
+            text-align: center;
+            padding: 20px 16px 100px;
+            font-size: 0.7rem;
+            color: var(--texto-claro);
+            letter-spacing: 1px;
+            line-height: 1.8;
+        }
+        footer.app-footer .credito {
+            color: var(--dourado);
+            font-weight: 500;
+        }
+
+        /* ===== INSTALAR BOTAO ===== */
+        .btn-instalar {
+            display: none;
+            background: var(--dourado);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+            transition: var(--transicao);
+            margin: 8px auto;
+        }
+        .btn-instalar.mostrar {
+            display: inline-block;
+        }
+        .btn-instalar:hover {
+            background: #b8954f;
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (min-width: 768px) {
+            .cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .galeria-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            main.app-main {
+                padding: 24px 32px;
+            }
+            nav.bottom-nav {
+                max-width: 600px;
+                border-radius: 26px 26px 0 0;
+            }
+        }
+        @media (min-width: 1024px) {
+            main.app-main {
+                max-width: 860px;
+            }
+            .cards-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* ===== ESTADOS DE FOCO VISÍVEIS ===== */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid var(--rose-escuro);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e0c8d5;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== SPLASH SCREEN ==================== -->
+    <div id="splash-screen" aria-hidden="false">
+        <div class="splash-logo">
+            <svg viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="45" cy="45" r="42" fill="none" stroke="#d4859f" stroke-width="2.5" opacity="0.5"/>
+                <circle cx="45" cy="45" r="30" fill="none" stroke="#c9a96e" stroke-width="2" opacity="0.6"/>
+                <path d="M45 18C35 18 27 25 27 35C27 50 45 68 45 68C45 68 63 50 63 35C63 25 55 18 45 18Z" fill="#d4859f" opacity="0.7"/>
+                <circle cx="45" cy="34" r="8" fill="#fff" opacity="0.8"/>
+                <line x1="45" y1="48" x2="45" y2="60" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+            </svg>
+        </div>
+        <div class="splash-nome">Sara Ramos Estética</div>
+        <div class="splash-subtitulo">Estética corporal especializada</div>
+        <div class="splash-loader" aria-label="Carregando"></div>
+    </div>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="app-header" role="banner">
+        <button class="btn-icon" id="btn-hamburguer" aria-label="Abrir menu" title="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>
+            </svg>
+        </button>
+        <div class="header-brand">
+            <div class="nome-app">Sara Ramos Estética</div>
+            <div class="subtitulo-app">Estética corporal especializada</div>
+        </div>
+        <button class="btn-icon" id="btn-notificacao" aria-label="Notificações" title="Notificações" style="position:relative;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/>
+            </svg>
+            <span class="badge-notificacao" id="badge-notif" style="display:none;"></span>
+        </button>
+    </header>
+
+    <!-- ==================== SIDEBAR OVERLAY ==================== -->
+    <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Menu principal">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <svg viewBox="0 0 50 50" fill="none"><circle cx="25" cy="25" r="22" fill="none" stroke="#d4859f" stroke-width="2"/><circle cx="25" cy="20" r="7" fill="#d4859f" opacity="0.5"/><path d="M25 30v10" stroke="#d4859f" stroke-width="2.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Sara Ramos</h3>
+        </div>
+        <div class="sidebar-nav">
+            <a data-tela="home" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="21" x2="9" y2="9"/><line x1="15" y1="21" x2="15" y2="9"/></svg> Início</a>
+            <a data-tela="agendar" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Agendar horário</a>
+            <a data-tela="tratamentos" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> Tratamentos</a>
+            <a data-tela="promocoes" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 8 21 9 16 14 18 20 12 17 6 20 8 14 3 9 9 8"/></svg> Promoções</a>
+            <a data-tela="consultas" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Minhas consultas</a>
+            <a data-tela="antes-depois" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="3"/><circle cx="8" cy="8" r="2"/><path d="M21 15l-5-5L5 21"/></svg> Antes e depois</a>
+            <a data-tela="sobre" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M12 14c-6 0-8 3-8 3v1h16v-1s-2-3-8-3z"/></svg> Sobre a profissional</a>
+            <a data-tela="config" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg> Configurações</a>
+        </div>
+        <div class="sidebar-footer">Sara Ramos Estética<br>São João da Baliza - RR</div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="app-main" id="app-main" role="main">
+
+        <!-- TELA HOME -->
+        <section class="tela ativa" id="tela-home" aria-label="Início">
+            <div class="hero-section">
+                <div class="hero-icone">
+                    <svg viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="24" fill="none" stroke="#c9a96e" stroke-width="2.5"/><path d="M28 12c-6 0-11 4-11 10 0 9 11 18 11 18s11-9 11-18c0-6-5-10-11-10z" fill="#d4859f" opacity="0.55"/><circle cx="28" cy="21" r="4" fill="#fff" opacity="0.7"/></svg>
+                </div>
+                <h1>Sara Ramos Estética</h1>
+                <p class="hero-frase">Sua melhor versão começa aqui</p>
+                <button class="btn-primario" onclick="navegarPara('agendar')" aria-label="Agendar meu horário">Agendar meu horário</button>
+                <br>
+                <button class="btn-secundario" onclick="navegarPara('tratamentos')" aria-label="Conhecer tratamentos">Conhecer tratamentos</button>
+                <br>
+                <button class="btn-instalar" id="btn-instalar" aria-label="Instalar aplicativo">Instalar aplicativo</button>
+            </div>
+            <!-- Destaques -->
+            <div style="text-align:center;margin:10px 0;">
+                <span style="font-family:var(--fonte-titulo);font-size:1.1rem;letter-spacing:1px;color:var(--texto-escuro);">Destaques da semana</span>
+            </div>
+            <div class="cards-grid">
+                <div class="card-tratamento" onclick="navegarPara('tratamentos')">
+                    <div class="card-icone"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="18" stroke="#d4859f" stroke-width="2"/><path d="M22 12v10l7 7" stroke="#d4859f" stroke-width="2" stroke-linecap="round"/></svg></div>
+                    <h3>Redução de medidas</h3>
+                    <p>Técnicas avançadas para contorno corporal</p>
+                    <span class="btn-detalhe">Ver detalhes</span>
+                </div>
+                <div class="card-tratamento" onclick="navegarPara('tratamentos')">
+                    <div class="card-icone"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="18" stroke="#c9a96e" stroke-width="2"/><path d="M16 22h16M22 16v12" stroke="#c9a96e" stroke-width="2" stroke-linecap="round"/></svg></div>
+                    <h3>Vitaminas injetáveis</h3>
+                    <p>Reposição de nutrientes essenciais</p>
+                    <span class="btn-detalhe">Ver detalhes</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TELA TRATAMENTOS -->
+        <section class="tela" id="tela-tratamentos" aria-label="Tratamentos">
+            <h2 style="font-family:var(--fonte-titulo);text-align:center;letter-spacing:1px;margin-bottom:16px;">Nossos Tratamentos</h2>
+            <div class="cards-grid" id="cards-tratamentos">
+                <!-- preenchido via js -->
+            </div>
+        </section>
+
+        <!-- TELA AGENDAR -->
+        <section class="tela" id="tela-agendar" aria-label="Agendar horário">
+            <h2 style="font-family:var(--fonte-titulo);text-align:center;letter-spacing:1px;margin-bottom:8px;">Agende seu horário</h2>
+            <p style="text-align:center;color:var(--texto-claro);font-size:0.85rem;margin-bottom:16px;">Preencha os dados abaixo para solicitar seu agendamento</p>
+            <form id="form-agendamento" style="max-width:440px;margin:0 auto;" novalidate>
+                <div class="form-group">
+                    <label for="tratamento-select">Tratamento</label>
+                    <select id="tratamento-select" required>
+                        <option value="">Selecione um tratamento</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="data-agendamento">Data desejada</label>
+                    <input type="date" id="data-agendamento" required min="">
+                </div>
+                <div class="form-group">
+                    <label for="horario-agendamento">Horário</label>
+                    <select id="horario-agendamento" required>
+                        <option value="">Selecione um horário</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="nome-cliente">Nome completo</label>
+                    <input type="text" id="nome-cliente" placeholder="Seu nome" required minlength="3">
+                </div>
+                <div class="form-group">
+                    <label for="whatsapp-cliente">WhatsApp</label>
+                    <input type="tel" id="whatsapp-cliente" placeholder="(95) 99999-9999" required minlength="10">
+                </div>
+                <div class="form-group">
+                    <label for="observacao">Observação (opcional)</label>
+                    <textarea id="observacao" rows="2" placeholder="Alguma informação adicional..."></textarea>
+                </div>
+                <button type="submit" class="btn-confirmar">Confirmar agendamento</button>
+            </form>
+            <div id="msg-erro-agendamento" style="color:#c0392b;text-align:center;margin-top:10px;display:none;font-size:0.85rem;"></div>
+        </section>
+
+        <!-- TELA PROMOÇÕES -->
+        <section class="tela" id="tela-promocoes" aria-label="Promoções">
+            <h2 style="font-family:var(--fonte-titulo);text-align:center;letter-spacing:1px;margin-bottom:16px;">Promoções Especiais</h2>
+            <div id="cards-promocoes"></div>
+        </section>
+
+        <!-- TELA MINHAS CONSULTAS -->
+        <section class="tela" id="tela-consultas" aria-label="Minhas consultas">
+            <h2 style="font-family:var(--fonte-titulo);text-align:center;letter-spacing:1px;margin-bottom:16px;">Minhas Consultas</h2>
+            <div id="lista-consultas"></div>
+            <p id="sem-consultas" style="text-align:center;color:var(--texto-claro);display:none;">Nenhum agendamento encontrado.</p>
+        </section>
+
+        <!-- TELA ANTES E DEPOIS -->
+        <section class="tela" id="tela-antes-depois" aria-label="Antes e depois">
+            <h2 style="font-family:var(--fonte-titulo);text-align:center;letter-spacing:1px;margin-bottom:8px;">Antes e Depois</h2>
+            <p style="text-align:center;color:var(--texto-claro);font-size:0.85rem;">Resultados reais de clientes</p>
+            <div class="galeria-grid">
+                <div class="galeria-placeholder">Redução de<br>medidas</div>
+                <div class="galeria-placeholder">Celulite</div>
+                <div class="galeria-placeholder">Flacidez<br>corporal</div>
+                <div class="galeria-placeholder">Contorno<br>corporal</div>
+                <div class="galeria-placeholder">Enzimas<br>lipolíticas</div>
+                <div class="galeria-placeholder">Avaliação<br>estética</div>
+            </div>
+            <p class="aviso-galeria">Resultados variam de pessoa para pessoa. Imagens autorizadas pelas clientes.</p>
+        </section>
+
+        <!-- TELA SOBRE -->
+        <section class="tela" id="tela-sobre" aria-label="Sobre a profissional">
+            <h2 style="font-family:var(--fonte-titulo);text-align:center;letter-spacing:1px;margin-bottom:16px;">Sobre Sara Ramos</h2>
+            <div style="max-width:550px;margin:0 auto;text-align:center;">
+                <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#f8e5ec,#fdf2f5);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;border:3px solid var(--rose);">
+                    <svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="14" r="7" fill="#d4859f" opacity="0.6"/><path d="M12 30c0-4 3.6-8 8-8s8 4 8 8" fill="none" stroke="#d4859f" stroke-width="2.5"/></svg>
+                </div>
+                <p style="color:var(--texto-medio);line-height:1.8;font-size:0.95rem;">
+                    Sara Ramos é profissional de estética corporal especializada, com atendimento personalizado focado na autoestima e bem-estar de cada cliente. Com anos de experiência em técnicas modernas de redução de medidas, flacidez e contorno corporal, Sara acredita que cada pessoa merece sentir-se confiante e cuidada.<br><br>
+                    Localizada em <strong>São João da Baliza - RR</strong>, oferece um ambiente acolhedor, privativo e profissional, onde a beleza se encontra com o cuidado genuíno.<br><br>
+                    <em>"Meu propósito é realçar a beleza que já existe em você, com segurança, técnica e muito carinho."</em>
+                </p>
+            </div>
+        </section>
+
+        <!-- TELA CONFIGURAÇÕES -->
+        <section class="tela" id="tela-config" aria-label="Configurações">
+            <h2 style="font-family:var(--fonte-titulo);text-align:center;letter-spacing:1px;margin-bottom:16px;">Configurações</h2>
+            <div style="max-width:400px;margin:0 auto;">
+                <button class="btn-instalar mostrar" id="btn-instalar-config" style="display:inline-block;width:100%;margin-bottom:10px;">Instalar aplicativo</button>
+                <button class="btn-secundario" style="width:100%;margin-bottom:10px;" onclick="acessarPainelAdmin()">Painel da Sara (Admin)</button>
+                <button class="btn-secundario" style="width:100%;" onclick="limparDados()">Limpar dados locais</button>
+                <p style="text-align:center;font-size:0.7rem;color:var(--texto-claro);margin-top:12px;">Versão 1.0 — PWA Demo</p>
+            </div>
+        </section>
+
+        <!-- TELA ADMIN -->
+        <section class="tela" id="tela-admin" aria-label="Painel administrativo">
+            <h2 style="font-family:var(--fonte-titulo);text-align:center;letter-spacing:1px;margin-bottom:8px;">Painel da Sara</h2>
+            <p style="text-align:center;color:var(--texto-claro);font-size:0.8rem;margin-bottom:12px;">Visão geral dos agendamentos</p>
+            <div class="admin-card"><h4>Agendamentos do dia</h4><div class="stat" id="stat-agendamentos-dia">0</div></div>
+            <div class="admin-card"><h4>Clientes cadastradas</h4><div class="stat" id="stat-clientes">0</div></div>
+            <div class="admin-card"><h4>Tratamentos mais procurados</h4><div id="stat-tratamentos-top" style="font-size:0.85rem;color:var(--texto-medio);">-</div></div>
+            <div class="admin-card"><h4>Promoções ativas</h4><div class="stat">4</div></div>
+            <div class="admin-card"><h4>Faturamento estimado (mês)</h4><div class="stat">R$ <span id="stat-faturamento">0</span></div></div>
+            <div style="margin-top:12px;">
+                <h4 style="font-family:var(--fonte-titulo);letter-spacing:1px;">Últimos agendamentos</h4>
+                <div style="overflow-x:auto;">
+                    <table class="tabela-simples" id="tabela-admin-agendamentos">
+                        <thead><tr><th>Cliente</th><th>Tratamento</th><th>Data</th><th>Status</th><th>Ação</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== BOTTOM NAV ==================== -->
+    <nav class="bottom-nav" role="navigation" aria-label="Navegação principal">
+        <button class="nav-item ativo" data-tela="home" aria-label="Início">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="21" x2="9" y2="9"/><line x1="15" y1="21" x2="15" y2="9"/></svg>
+            Início
+        </button>
+        <button class="nav-item" data-tela="tratamentos" aria-label="Tratamentos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            Tratamentos
+        </button>
+        <button class="nav-item central" data-tela="agendar" aria-label="Agendar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Agendar
+        </button>
+        <button class="nav-item" data-tela="promocoes" aria-label="Promoções">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 8 21 9 16 14 18 20 12 17 6 20 8 14 3 9 9 8"/></svg>
+            Promoções
+        </button>
+        <button class="nav-item" data-tela="config" aria-label="Perfil">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M12 14c-6 0-8 3-8 3v1h16v-1s-2-3-8-3z"/></svg>
+            Perfil
+        </button>
+    </nav>
+
+    <!-- ==================== FAB WHATSAPP ==================== -->
+    <button class="fab-whatsapp" id="fab-whatsapp" aria-label="Falar no WhatsApp" title="Fale conosco pelo WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </button>
+
+    <!-- ==================== MODAL SUCESSO ==================== -->
+    <div class="modal-overlay" id="modal-sucesso" aria-hidden="true">
+        <div class="modal-content" style="text-align:center;">
+            <button class="modal-close" onclick="fecharModal('modal-sucesso')" aria-label="Fechar">&times;</button>
+            <div style="width:50px;height:50px;border-radius:50%;background:#d4edda;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#155724" stroke-width="3" stroke-linecap="round"><polyline points="4 12 10 18 20 6"/></svg>
+            </div>
+            <h3>Agendamento solicitado com sucesso!</h3>
+            <p style="color:var(--texto-medio);font-size:0.9rem;margin:8px 0;">Seu horário foi registrado. Envie os dados pelo WhatsApp para confirmar.</p>
+            <button class="btn-whatsapp-modal" id="btn-enviar-whatsapp" aria-label="Enviar pelo WhatsApp">
+                <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967..."/></svg>
+                Enviar pelo WhatsApp
+            </button>
+            <button class="btn-secundario" style="width:100%;margin-top:8px;" onclick="fecharModal('modal-sucesso');navegarPara('consultas');">Ver minhas consultas</button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DETALHE TRATAMENTO ==================== -->
+    <div class="modal-overlay" id="modal-detalhe" aria-hidden="true">
+        <div class="modal-content" id="modal-detalhe-conteudo"></div>
+    </div>
+
+    <!-- ==================== MODAL BOAS-VINDAS ==================== -->
+    <div class="modal-overlay" id="modal-boasvindas" aria-hidden="true">
+        <div class="modal-content" style="text-align:center;">
+            <button class="modal-close" onclick="fecharModal('modal-boasvindas')" aria-label="Fechar">&times;</button>
+            <div style="font-family:var(--fonte-titulo);font-size:1.2rem;color:var(--rose-escuro);letter-spacing:1px;">Bem-vinda!</div>
+            <p style="color:var(--texto-medio);margin:12px 0;font-size:0.9rem;">Que tal agendar seu próximo tratamento e cuidar de você hoje mesmo?</p>
+            <button class="btn-primario" onclick="fecharModal('modal-boasvindas');navegarPara('agendar');">Agendar agora</button>
+        </div>
+    </div>
+
+    <!-- ==================== NOTIFICAÇÃO TOAST ==================== -->
+    <div class="notificacao-toast" id="notificacao-toast" aria-live="polite">
+        <span class="ponto-dourado"></span>
+        <span id="notificacao-texto">Promoção especial: Semana da Autoestima com 20% off!</span>
+    </div>
+
+    <!-- ==================== RODAPÉ ==================== -->
+    <footer class="app-footer">
+        <p>Sara Ramos Estética — São João da Baliza - RR</p>
+        <p class="credito">Desenvolvido por Edy Marques Freelancer</p>
+    </footer>
+
+    <script>
+        (function() {
+            // ============ DADOS ============
+            const tratamentosData = [
+                { id: 'vitaminas', nome: 'Vitaminas injetáveis',
+                    desc: 'Reposição de nutrientes essenciais para pele, cabelo e energia. Aplicação segura e personalizada.',
+                    icone: 'vit' },
+                { id: 'enzimas', nome: 'Enzimas lipolíticas',
+                    desc: 'Ativos que auxiliam na quebra de gordura localizada, promovendo redução de medidas de forma eficaz.',
+                    icone: 'enz' },
+                { id: 'reducao', nome: 'Redução de medidas',
+                    desc: 'Protocolo completo com técnicas combinadas para contorno corporal e diminuição de circunferência.',
+                    icone: 'red' },
+                { id: 'flacidez', nome: 'Flacidez corporal',
+                    desc: 'Tratamento focado no fortalecimento e firmeza da pele, devolvendo tonicidade ao corpo.',
+                    icone: 'fla' },
+                { id: 'celulite', nome: 'Celulite',
+                    desc: 'Abordagem integrada para suavizar o aspecto da celulite, melhorando a textura da pele.',
+                    icone: 'cel' },
+                { id: 'avaliacao', nome: 'Avaliação estética',
+                    desc: 'Análise completa do corpo para definição do melhor plano de tratamento individualizado.',
+                    icone: 'ava' },
+            ];
+
+            const promocoesData = [
+                { id: 'p1', titulo: 'Semana da Autoestima', preco: 'Consultar valor',
+                    desc: 'Pacote especial com 3 sessões de redução de medidas + avaliação estética gratuita.', selo: 'Destaque' },
+                { id: 'p2', titulo: 'Combo Redução de Medidas', preco: 'A partir de R$ 299',
+                    desc: 'Combine enzimas lipolíticas e drenagem para potencializar seus resultados.', selo: 'Mais procurado' },
+                { id: 'p3', titulo: 'Avaliação Especial', preco: 'Grátis',
+                    desc: 'Agende sua avaliação estética gratuita e descubra o tratamento ideal para você.', selo: 'Novidade' },
+                { id: 'p4', titulo: 'Pacote Corporal Personalizado', preco: 'Sob consulta',
+                    desc: 'Monte seu pacote com os tratamentos que mais combinam com seus objetivos.', selo: 'Exclusivo' },
+            ];
+
+            const horariosDisponiveis = ['08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '13:30',
+                '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00'
+            ];
+
+            // ============ ESTADO ============
+            let telaAtual = 'home';
+            let deferredPrompt = null;
+            let agendamentoEnviar = null;
+
+            // ============ LOCALSTORAGE ============
+            function getAgendamentos() {
+                try { return JSON.parse(localStorage.getItem('sara_agendamentos') || '[]'); } catch (e) { return []; }
+            }
+
+            function salvarAgendamentos(lista) {
+                localStorage.setItem('sara_agendamentos', JSON.stringify(lista));
+            }
+
+            function getClientesUnicos() {
+                const ags = getAgendamentos();
+                const nomes = new Set(ags.map(a => a.nome?.trim().toLowerCase()).filter(Boolean));
+                return nomes.size;
+            }
+
+            function getBoasVindasVisto() {
+                return localStorage.getItem('sara_boasvindas') === '1';
+            }
+
+            function setBoasVindasVisto() {
+                localStorage.setItem('sara_boasvindas', '1');
+            }
+
+            // ============ SPLASH ============
+            setTimeout(() => {
+                document.getElementById('splash-screen').classList.add('oculto');
+                // Mostrar boas-vindas se primeira visita
+                if (!getBoasVindasVisto()) {
+                    setTimeout(() => abrirModal('modal-boasvindas'), 600);
+                    setBoasVindasVisto();
+                }
+                // Mostrar notificação simulada
+                setTimeout(mostrarNotificacao, 2000);
+            }, 1800);
+
+            // ============ NOTIFICAÇÃO ============
+            function mostrarNotificacao() {
+                const toast = document.getElementById('notificacao-toast');
+                toast.classList.add('visivel');
+                document.getElementById('badge-notif').style.display = 'block';
+                setTimeout(() => {
+                    toast.classList.remove('visivel');
+                    document.getElementById('badge-notif').style.display = 'none';
+                }, 5000);
+            }
+
+            // ============ SIDEBAR ============
+            const sidebar = document.getElementById('sidebar');
+            const sidebarOverlay = document.getElementById('sidebar-overlay');
+            const btnHamburguer = document.getElementById('btn-hamburguer');
+
+            function abrirSidebar() {
+                sidebar.classList.add('ativo');
+                sidebarOverlay.classList.add('ativo');
+                sidebarOverlay.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function fecharSidebar() {
+                sidebar.classList.remove('ativo');
+                sidebarOverlay.classList.remove('ativo');
+                sidebarOverlay.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            }
+
+            btnHamburguer.addEventListener('click', abrirSidebar);
+            sidebarOverlay.addEventListener('click', fecharSidebar);
+
+            // Fechar sidebar com tecla Escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && sidebar.classList.contains('ativo')) {
+                    fecharSidebar();
+                }
+            });
+
+            // ============ NAVEGAÇÃO ============
+            function navegarPara(tela) {
+                telaAtual = tela;
+                // Atualizar telas
+                document.querySelectorAll('.tela').forEach(t => t.classList.remove('ativa'));
+                const telaEl = document.getElementById('tela-' + tela);
+                if (telaEl) telaEl.classList.add('ativa');
+                // Atualizar bottom nav
+                document.querySelectorAll('.bottom-nav .nav-item').forEach(b => b.classList.remove('ativo'));
+                const navBtn = document.querySelector(`.bottom-nav .nav-item[data-tela="${tela}"]`);
+                if (navBtn) navBtn.classList.add('ativo');
+                // Atualizar sidebar links
+                document.querySelectorAll('.sidebar-link').forEach(l => l.style.fontWeight = '400');
+                const sideLink = document.querySelector(`.sidebar-link[data-tela="${tela}"]`);
+                if (sideLink) sideLink.style.fontWeight = '700';
+                // Fechar sidebar
+                fecharSidebar();
+                // Scroll ao topo
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                // Recarregar conteúdo dinâmico
+                if (tela === 'consultas') renderizarConsultas();
+                if (tela === 'admin') renderizarAdmin();
+                if (tela === 'tratamentos') renderizarTratamentos();
+                if (tela === 'promocoes') renderizarPromocoes();
+                if (tela === 'agendar') preencherSelectTratamentos();
+            }
+
+            // Bottom nav clicks
+            document.querySelectorAll('.bottom-nav .nav-item').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    navegarPara(this.dataset.tela);
+                });
+            });
+
+            // Sidebar links
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.addEventListener('click', function() {
+                    navegarPara(this.dataset.tela);
+                });
+            });
+
+            // ============ MODAIS ============
+            function abrirModal(id) {
+                const modal = document.getElementById(id);
+                if (modal) {
+                    modal.classList.add('ativo');
+                    modal.setAttribute('aria-hidden', 'false');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+
+            function fecharModal(id) {
+                const modal = document.getElementById(id);
+                if (modal) {
+                    modal.classList.remove('ativo');
+                    modal.setAttribute('aria-hidden', 'true');
+                    document.body.style.overflow = '';
+                }
+            }
+
+            // Fechar modal clicando no overlay
+            document.querySelectorAll('.modal-overlay').forEach(overlay => {
+                overlay.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        fecharModal(this.id);
+                    }
+                });
+            });
+
+            // ============ RENDERIZAR TRATAMENTOS ============
+            function renderizarTratamentos() {
+                const container = document.getElementById('cards-tratamentos');
+                if (!container) return;
+                const iconesSVG = {
+                    vit: '<svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="18" stroke="#d4859f" stroke-width="2"/><path d="M16 22h12M22 16v12" stroke="#d4859f" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="22" r="5" fill="#d4859f" opacity="0.3"/></svg>',
+                    enz: '<svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="18" stroke="#c9a96e" stroke-width="2"/><path d="M14 20h16l-3 10H17l-3-10z" fill="#c9a96e" opacity="0.3"/><circle cx="22" cy="16" r="4" fill="#c9a96e" opacity="0.5"/></svg>',
+                    red: '<svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="18" stroke="#d4859f" stroke-width="2"/><path d="M14 28l6-12 4 8 6-10" stroke="#d4859f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+                    fla: '<svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="18" stroke="#c9a96e" stroke-width="2"/><path d="M12 30c2-6 4-10 10-10s8 4 10 10" stroke="#c9a96e" stroke-width="2" stroke-linecap="round"/></svg>',
+                    cel: '<svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="18" stroke="#d4859f" stroke-width="2"/><circle cx="16" cy="20" r="3" fill="#d4859f" opacity="0.4"/><circle cx="28" cy="18" r="3" fill="#d4859f" opacity="0.4"/><circle cx="22" cy="28" r="3" fill="#d4859f" opacity="0.4"/></svg>',
+                    ava: '<svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="18" stroke="#c9a96e" stroke-width="2"/><rect x="15" y="13" width="14" height="18" rx="3" stroke="#c9a96e" stroke-width="2"/><line x1="18" y1="19" x2="26" y2="19" stroke="#c9a96e" stroke-width="1.5"/><line x1="18" y1="23" x2="24" y2="23" stroke="#c9a96e" stroke-width="1.5"/></svg>',
+                };
+                container.innerHTML = tratamentosData.map(t => `
+                    <div class="card-tratamento">
+                        <div class="card-icone">${iconesSVG[t.icone] || iconesSVG['ava']}</div>
+                        <h3>${t.nome}</h3>
+                        <p>${t.desc}</p>
+                        <button class="btn-detalhe" onclick="abrirDetalheTratamento('${t.id}')" aria-label="Ver detalhes de ${t.nome}">Ver detalhes</button>
+                    </div>
+                `).join('');
+            }
+
+            window.abrirDetalheTratamento = function(id) {
+                const t = tratamentosData.find(tr => tr.id === id);
+                if (!t) return;
+                document.getElementById('modal-detalhe-conteudo').innerHTML = `
+                    <button class="modal-close" onclick="fecharModal('modal-detalhe')" aria-label="Fechar">&times;</button>
+                    <h3>${t.nome}</h3>
+                    <p style="color:var(--texto-medio);line-height:1.7;">${t.desc}</p>
+                    <p style="color:var(--texto-claro);font-size:0.8rem;margin-top:8px;">Duração média: 45 a 60 minutos. Agende uma avaliação para saber mais.</p>
+                    <button class="btn-primario" style="width:100%;margin-top:12px;" onclick="fecharModal('modal-detalhe');navegarPara('agendar');">Agendar este tratamento</button>
+                `;
+                abrirModal('modal-detalhe');
+            };
+
+            // ============ RENDERIZAR PROMOÇÕES ============
+            function renderizarPromocoes() {
+                const container = document.getElementById('cards-promocoes');
+                if (!container) return;
+                container.innerHTML = promocoesData.map(p => `
+                    <div class="card-promocao">
+                        <span class="selo">${p.selo}</span>
+                        <h3>${p.titulo}</h3>
+                        <div class="preco">${p.preco}</div>
+                        <p>${p.desc}</p>
+                        <button class="btn-promo" onclick="navegarPara('agendar')" aria-label="Quero essa promoção: ${p.titulo}">Quero essa promoção</button>
+                    </div>
+                `).join('');
+            }
+
+            // ============ AGENDAMENTO ============
+            function preencherSelectTratamentos() {
+                const select = document.getElementById('tratamento-select');
+                if (!select) return;
+                select.innerHTML = '<option value="">Selecione um tratamento</option>' +
+                    tratamentosData.map(t => `<option value="${t.id}">${t.nome}</option>`).join('');
+                // Preencher horários
+                const selectHorario = document.getElementById('horario-agendamento');
+                if (selectHorario) {
+                    selectHorario.innerHTML = '<option value="">Selecione um horário</option>' +
+                        horariosDisponiveis.map(h => `<option value="${h}">${h}</option>`).join('');
+                }
+                // Data mínima = hoje
+                const dataInput = document.getElementById('data-agendamento');
+                if (dataInput) {
+                    const hoje = new Date();
+                    const offset = hoje.getTimezoneOffset();
+                    const local = new Date(hoje.getTime() - offset * 60000);
+                    dataInput.min = local.toISOString().split('T')[0];
+                }
+            }
+
+            document.getElementById('form-agendamento').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const msgErro = document.getElementById('msg-erro-agendamento');
+                msgErro.style.display = 'none';
+                msgErro.textContent = '';
+
+                const tratamentoId = document.getElementById('tratamento-select').value;
+                const data = document.getElementById('data-agendamento').value;
+                const horario = document.getElementById('horario-agendamento').value;
+                const nome = document.getElementById('nome-cliente').value.trim();
+                const whatsapp = document.getElementById('whatsapp-cliente').value.trim();
+                const observacao = document.getElementById('observacao').value.trim();
+
+                if (!tratamentoId || !data || !horario || !nome || !whatsapp) {
+                    msgErro.textContent = 'Preencha todos os campos obrigatórios.';
+                    msgErro.style.display = 'block';
+                    return;
+                }
+                if (nome.length < 3) {
+                    msgErro.textContent = 'Nome deve ter pelo menos 3 caracteres.';
+                    msgErro.style.display = 'block';
+                    return;
+                }
+                if (whatsapp.replace(/\D/g, '').length < 10) {
+                    msgErro.textContent = 'Informe um WhatsApp válido com DDD.';
+                    msgErro.style.display = 'block';
+                    return;
+                }
+
+                const tratamento = tratamentosData.find(t => t.id === tratamentoId);
+                const agendamento = {
+                    id: Date.now(),
+                    tratamentoId,
+                    tratamentoNome: tratamento ? tratamento.nome : tratamentoId,
+                    data,
+                    horario,
+                    nome,
+                    whatsapp,
+                    observacao,
+                    status: 'solicitado',
+                    criadoEm: new Date().toISOString(),
+                };
+
+                const agendamentos = getAgendamentos();
+                agendamentos.push(agendamento);
+                salvarAgendamentos(agendamentos);
+                agendamentoEnviar = agendamento;
+
+                document.getElementById('form-agendamento').reset();
+                abrirModal('modal-sucesso');
+                document.getElementById('badge-notif').style.display = 'block';
+            });
+
+            // Botão enviar WhatsApp do modal sucesso
+            document.getElementById('btn-enviar-whatsapp').addEventListener('click', function() {
+                if (!agendamentoEnviar) return;
+                const a = agendamentoEnviar;
+                const msg = encodeURIComponent(
+                    `Ola, Sara! Gostaria de confirmar meu agendamento:\n\n` +
+                    `Tratamento: ${a.tratamentoNome}\n` +
+                    `Data: ${a.data}\n` +
+                    `Horario: ${a.horario}\n` +
+                    `Nome: ${a.nome}\n` +
+                    `WhatsApp: ${a.whatsapp}\n` +
+                    (a.observacao ? `Observacao: ${a.observacao}\n` : '') +
+                    `\nAgradeco desde ja!`
+                );
+                // Número fictício para demonstração - substituir pelo real
+                const numeroWhatsApp = '5595999999999';
+                window.open(`https://wa.me/${numeroWhatsApp}?text=${msg}`, '_blank');
+                agendamentoEnviar = null;
+            });
+
+            // ============ RENDERIZAR CONSULTAS ============
+            function renderizarConsultas() {
+                const container = document.getElementById('lista-consultas');
+                const semConsultas = document.getElementById('sem-consultas');
+                if (!container) return;
+                const agendamentos = getAgendamentos();
+                if (agendamentos.length === 0) {
+                    container.innerHTML = '';
+                    if (semConsultas) semConsultas.style.display = 'block';
+                    return;
+                }
+                if (semConsultas) semConsultas.style.display = 'none';
+                // Ordenar por data (mais próximo primeiro)
+                agendamentos.sort((a, b) => new Date(a.data + 'T' + a.horario) - new Date(b.data + 'T' + b.horario));
+                container.innerHTML = agendamentos.map(a => {
+                    const statusClass = a.status === 'solicitado' ? 'status-solicitado' : a.status ===
+                        'confirmado' ? 'status-confirmado' : 'status-concluido';
+                    const statusLabel = a.status.charAt(0).toUpperCase() + a.status.slice(1);
+                    return `
+                        <div class="card-promocao" style="margin:10px 0;">
+                            <h3>${a.tratamentoNome}</h3>
+                            <p style="font-size:0.85rem;">Data: ${formatarData(a.data)} às ${a.horario}</p>
+                            <p style="font-size:0.8rem;">Cliente: ${a.nome}</p>
+                            <span class="status-badge ${statusClass}">${statusLabel}</span>
+                            <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+                                <button class="btn-detalhe" onclick="remarcarAgendamento(${a.id})" aria-label="Remarcar agendamento">Remarcar</button>
+                                <button class="btn-detalhe" onclick="enviarWhatsAppAgendamento(${a.id})" aria-label="Falar no WhatsApp sobre este agendamento">WhatsApp</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function formatarData(dataStr) {
+                const [ano, mes, dia] = dataStr.split('-');
+                return `${dia}/${mes}/${ano}`;
+            }
+
+            window.remarcarAgendamento = function(id) {
+                const agendamentos = getAgendamentos();
+                const idx = agendamentos.findIndex(a => a.id === id);
+                if (idx >= 0) {
+                    agendamentos.splice(idx, 1);
+                    salvarAgendamentos(agendamentos);
+                    renderizarConsultas();
+                    navegarPara('agendar');
+                }
+            };
+
+            window.enviarWhatsAppAgendamento = function(id) {
+                const agendamentos = getAgendamentos();
+                const a = agendamentos.find(ag => ag.id === id);
+                if (!a) return;
+                const msg = encodeURIComponent(
+                    `Ola, Sara! Sobre meu agendamento:\n\n` +
+                    `Tratamento: ${a.tratamentoNome}\n` +
+                    `Data: ${a.data}\n` +
+                    `Horario: ${a.horario}\n` +
+                    `Nome: ${a.nome}\n` +
+                    `Status: ${a.status}\n` +
+                    `\nPoderia verificar? Obrigada!`
+                );
+                const numeroWhatsApp = '5595999999999';
+                window.open(`https://wa.me/${numeroWhatsApp}?text=${msg}`, '_blank');
+            };
+
+            // ============ PAINEL ADMIN ============
+            function acessarPainelAdmin() {
+                const senha = prompt('Digite a senha de acesso ao painel administrativo:');
+                if (senha === 'admin123') {
+                    navegarPara('admin');
+                    renderizarAdmin();
+                } else if (senha !== null) {
+                    alert('Senha incorreta. Tente novamente.');
+                }
+            }
+
+            function renderizarAdmin() {
+                const agendamentos = getAgendamentos();
+                const hoje = new Date();
+                const offset = hoje.getTimezoneOffset();
+                const local = new Date(hoje.getTime() - offset * 60000);
+                const dataHoje = local.toISOString().split('T')[0];
+
+                const agendamentosHoje = agendamentos.filter(a => a.data === dataHoje);
+                document.getElementById('stat-agendamentos-dia').textContent = agendamentosHoje.length;
+                document.getElementById('stat-clientes').textContent = getClientesUnicos();
+
+                // Tratamentos mais procurados
+                const contagem = {};
+                agendamentos.forEach(a => {
+                    contagem[a.tratamentoNome] = (contagem[a.tratamentoNome] || 0) + 1;
+                });
+                const topTratamentos = Object.entries(contagem).sort((a, b) => b[1] - a[1]).slice(0, 3).map(e =>
+                    `${e[0]} (${e[1]})`).join(', ') || 'Nenhum registro';
+                document.getElementById('stat-tratamentos-top').textContent = topTratamentos;
+
+                // Faturamento estimado (simulado: R$ 150 por agendamento concluído no mês)
+                const mesAtual = dataHoje.substring(0, 7);
+                const concluidosMes = agendamentos.filter(a => a.status === 'concluido' && a.data.startsWith(
+                    mesAtual)).length;
+                document.getElementById('stat-faturamento').textContent = (concluidosMes * 150).toFixed(2);
+
+                // Tabela
+                const tbody = document.querySelector('#tabela-admin-agendamentos tbody');
+                if (tbody) {
+                    const ultimos = [...agendamentos].sort((a, b) => b.id - a.id).slice(0, 15);
+                    tbody.innerHTML = ultimos.map(a => `
+                        <tr>
+                            <td>${a.nome}</td>
+                            <td>${a.tratamentoNome}</td>
+                            <td>${formatarData(a.data)} ${a.horario}</td>
+                            <td><span class="status-badge status-${a.status}">${a.status}</span></td>
+                            <td>
+                                ${a.status === 'solicitado' ? `<button class="btn-admin" onclick="confirmarAgendamento(${a.id})" aria-label="Confirmar">Confirmar</button>` : ''}
+                                ${a.status !== 'concluido' ? `<button class="btn-admin cancelar" onclick="cancelarAgendamento(${a.id})" aria-label="Cancelar">Cancelar</button>` : ''}
+                                ${a.status === 'confirmado' ? `<button class="btn-admin" onclick="concluirAgendamento(${a.id})" aria-label="Concluir">Concluir</button>` : ''}
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            }
+
+            window.confirmarAgendamento = function(id) {
+                const agendamentos = getAgendamentos();
+                const a = agendamentos.find(ag => ag.id === id);
+                if (a) { a.status = 'confirmado';
+                    salvarAgendamentos(agendamentos);
+                    renderizarAdmin();
+                    renderizarConsultas(); }
+            };
+            window.cancelarAgendamento = function(id) {
+                if (confirm('Deseja realmente cancelar este agendamento?')) {
+                    const agendamentos = getAgendamentos();
+                    const idx = agendamentos.findIndex(ag => ag.id === id);
+                    if (idx >= 0) { agendamentos.splice(idx, 1);
+                        salvarAgendamentos(agendamentos);
+                        renderizarAdmin();
+                        renderizarConsultas(); }
+                }
+            };
+            window.concluirAgendamento = function(id) {
+                const agendamentos = getAgendamentos();
+                const a = agendamentos.find(ag => ag.id === id);
+                if (a) { a.status = 'concluido';
+                    salvarAgendamentos(agendamentos);
+                    renderizarAdmin();
+                    renderizarConsultas(); }
+            };
+
+            function limparDados() {
+                if (confirm('Tem certeza que deseja limpar todos os dados locais? Esta ação não pode ser desfeita.')) {
+                    localStorage.removeItem('sara_agendamentos');
+                    localStorage.removeItem('sara_boasvindas');
+                    alert('Dados limpos. O aplicativo será recarregado.');
+                    location.reload();
+                }
+            }
+
+            // ============ FAB WHATSAPP ============
+            document.getElementById('fab-whatsapp').addEventListener('click', function() {
+                const numeroWhatsApp = '5595999999999';
+                const msg = encodeURIComponent('Ola, Sara! Gostaria de saber mais sobre os tratamentos de estetica.');
+                window.open(`https://wa.me/${numeroWhatsApp}?text=${msg}`, '_blank');
+            });
+
+            // ============ PWA - INSTALAÇÃO ============
+            window.addEventListener('beforeinstallprompt', function(e) {
+                e.preventDefault();
+                deferredPrompt = e;
+                document.getElementById('btn-instalar').classList.add('mostrar');
+                const btnInstalarConfig = document.getElementById('btn-instalar-config');
+                if (btnInstalarConfig) btnInstalarConfig.classList.add('mostrar');
+            });
+
+            document.getElementById('btn-instalar').addEventListener('click', instalarApp);
+            document.getElementById('btn-instalar-config')?.addEventListener('click', instalarApp);
+
+            function instalarApp() {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    deferredPrompt.userChoice.then(function(result) {
+                        if (result.outcome === 'accepted') {
+                            document.getElementById('btn-instalar').classList.remove('mostrar');
+                            const btnInstalarConfig = document.getElementById('btn-instalar-config');
+                            if (btnInstalarConfig) btnInstalarConfig.classList.remove('mostrar');
+                        }
+                        deferredPrompt = null;
+                    });
+                } else {
+                    alert(
+                        'Para instalar, use o menu do navegador (geralmente nos três pontinhos) e selecione "Adicionar à tela inicial" ou "Instalar".');
+                }
+            }
+
+            // Detectar se já está instalado
+            window.addEventListener('appinstalled', function() {
+                document.getElementById('btn-instalar').classList.remove('mostrar');
+                const btnInstalarConfig = document.getElementById('btn-instalar-config');
+                if (btnInstalarConfig) btnInstalarConfig.classList.remove('mostrar');
+                deferredPrompt = null;
+            });
+
+            // ============ SERVICE WORKER ============
+            if ('serviceWorker' in navigator) {
+                const swCode = `
+                    const CACHE_NAME = 'sara-ramos-estetica-v3';
+                    const urlsToCache = [
+                        './',
+                        './index.html',
+                        './?utm_source=pwa'
+                    ];
+
+                    self.addEventListener('install', function(event) {
+                        event.waitUntil(
+                            caches.open(CACHE_NAME).then(function(cache) {
+                                return cache.addAll(urlsToCache).catch(function() {
+                                    // Se falhar, ainda assim continua
+                                });
+                            }).then(function() {
+                                return self.skipWaiting();
+                            })
+                        );
+                    });
+
+                    self.addEventListener('activate', function(event) {
+                        event.waitUntil(
+                            caches.keys().then(function(cacheNames) {
+                                return Promise.all(
+                                    cacheNames.filter(function(name) {
+                                        return name !== CACHE_NAME;
+                                    }).map(function(name) {
+                                        return caches.delete(name);
+                                    })
+                                );
+                            }).then(function() {
+                                return self.clients.claim();
+                            })
+                        );
+                    });
+
+                    self.addEventListener('fetch', function(event) {
+                        if (event.request.method !== 'GET') return;
+                        event.respondWith(
+                            caches.match(event.request).then(function(response) {
+                                if (response) {
+                                    return response;
+                                }
+                                return fetch(event.request).then(function(networkResponse) {
+                                    if (networkResponse && networkResponse.status === 200) {
+                                        const responseClone = networkResponse.clone();
+                                        caches.open(CACHE_NAME).then(function(cache) {
+                                            cache.put(event.request, responseClone);
+                                        });
+                                    }
+                                    return networkResponse;
+                                }).catch(function() {
+                                    return caches.match('./index.html');
+                                });
+                            })
+                        );
+                    });
+                `;
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+                navigator.serviceWorker.register(swUrl, { scope: './' }).then(function(reg) {
+                    console.log('Service Worker registrado com sucesso:', reg.scope);
+                }).catch(function(err) {
+                    console.warn('Service Worker não pôde ser registrado:', err);
+                });
+            }
+
+            // ============ MANIFEST ============
+            (function() {
+                const iconSvg = encodeURIComponent(`
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+                        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8e5ec"/><stop offset="100%" stop-color="#fdf2f5"/></linearGradient></defs>
+                        <circle cx="96" cy="96" r="88" fill="url(#g)" stroke="#d4859f" stroke-width="4"/>
+                        <circle cx="96" cy="96" r="55" fill="none" stroke="#c9a96e" stroke-width="3" opacity="0.7"/>
+                        <path d="M96 40c-14 0-26 10-26 24 0 20 26 40 26 40s26-20 26-40c0-14-12-24-26-24z" fill="#d4859f" opacity="0.6"/>
+                        <circle cx="96" cy="62" r="10" fill="#fff" opacity="0.8"/>
+                        <text x="96" y="150" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#3d2c33" letter-spacing="2">SARA</text>
+                    </svg>
+                `);
+                const manifestData = {
+                    name: 'Sara Ramos Estética',
+                    short_name: 'Sara Estética',
+                    description: 'Estética corporal especializada em São João da Baliza - RR',
+                    start_url: './?utm_source=pwa',
+                    display: 'standalone',
+                    orientation: 'portrait',
+                    background_color: '#fdf2f5',
+                    theme_color: '#e8b4c8',
+                    lang: 'pt-BR',
+                    icons: [{
+                        src: 'data:image/svg+xml,' + iconSvg,
+                        sizes: '192x192',
+                        type: 'image/svg+xml',
+                        purpose: 'any maskable'
+                    }, {
+                        src: 'data:image/svg+xml,' + iconSvg,
+                        sizes: '512x512',
+                        type: 'image/svg+xml',
+                        purpose: 'any maskable'
+                    }]
+                };
+                const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const link = document.createElement('link');
+                link.rel = 'manifest';
+                link.href = manifestUrl;
+                document.head.appendChild(link);
+            })();
+
+            // ============ INICIALIZAÇÃO ============
+            function inicializar() {
+                renderizarTratamentos();
+                renderizarPromocoes();
+                preencherSelectTratamentos();
+                renderizarConsultas();
+                // Se houver agendamentos, mostrar badge
+                const ags = getAgendamentos();
+                if (ags.length > 0) {
+                    document.getElementById('badge-notif').style.display = 'block';
+                }
+            }
+
+            inicializar();
+
+            // Expor funções globais necessárias
+            window.navegarPara = navegarPara;
+            window.fecharModal = fecharModal;
+            window.abrirModal = abrirModal;
+            window.acessarPainelAdmin = acessarPainelAdmin;
+            window.limparDados = limparDados;
+            window.renderizarConsultas = renderizarConsultas;
+            window.renderizarAdmin = renderizarAdmin;
+            window.confirmarAgendamento = confirmarAgendamento;
+            window.cancelarAgendamento = cancelarAgendamento;
+            window.concluirAgendamento = concluirAgendamento;
+            window.enviarWhatsAppAgendamento = enviarWhatsAppAgendamento;
+            window.remarcarAgendamento = remarcarAgendamento;
+            window.abrirDetalheTratamento = abrirDetalheTratamento;
+
+            console.log('Sara Ramos Estética — PWA inicializado com sucesso.');
+            console.log('Desenvolvido por Edy Marques Freelancer');
+        })();
+    </script>
+</body>
+</html>
